@@ -1,0 +1,247 @@
+.container {
+  padding: 1.5rem 0;
+}
+
+.bracket {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  align-items: flex-start;
+}
+
+.round {
+  flex-shrink: 0;
+  min-width: 220px;
+}
+
+.roundTitle {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cl-gold);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(240, 192, 64, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.currentBadge {
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  padding: 0.1rem 0.45rem;
+  border-radius: 10px;
+}
+
+.matchups {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: space-around;
+  height: 100%;
+}
+
+/* Matchup Card */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 0.875rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  border-color: rgba(26, 115, 232, 0.4);
+  transform: translateY(-1px);
+}
+
+.teamRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+}
+
+.teamInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  transition: opacity 0.2s;
+}
+
+.teamInfo.winner .teamName {
+  color: #fff;
+  font-weight: 700;
+}
+
+.teamInfo.loser {
+  opacity: 0.4;
+}
+
+.teamName {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scores {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.score {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 20px;
+  text-align: center;
+}
+
+.agg {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--cl-blue);
+  background: rgba(26, 115, 232, 0.15);
+  border-radius: 4px;
+  padding: 0 5px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.separator {
+  height: 1px;
+  background: rgba(255,255,255,0.05);
+  margin: 0.25rem 0;
+}
+
+.legLabels {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.legLabels span {
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Final Card */
+.finalCard {
+  border-color: rgba(240, 192, 64, 0.3);
+  background: linear-gradient(135deg, rgba(240, 192, 64, 0.05), rgba(10, 15, 30, 0.95));
+}
+
+.finalBadge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--cl-gold);
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+.finalDate {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.finalMatchup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.finalTeam {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  transition: opacity 0.2s;
+}
+
+.finalTeam.loser {
+  opacity: 0.35;
+}
+
+.finalTeamName {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.finalScore {
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.finalScoreText {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.finalVs {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* Empty state */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  gap: 0.75rem;
+  color: var(--text-muted);
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  opacity: 0.3;
+}
+
+.empty p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.emptyHint {
+  font-size: 0.8rem !important;
+  color: var(--text-muted) !important;
+}
+
+@media (max-width: 768px) {
+  .bracket {
+    flex-direction: column;
+    overflow-x: visible;
+  }
+  .round {
+    width: 100%;
+  }
+}
