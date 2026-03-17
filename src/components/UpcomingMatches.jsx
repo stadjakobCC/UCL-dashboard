@@ -1,34 +1,12 @@
 import { useMemo } from 'react';
-import { isUpcoming, isToday, formatMatchDate, formatMatchTime, calculateWinProbability } from '../utils/helpers';
+import { isUpcoming, isToday, formatMatchDate, formatMatchTime } from '../utils/helpers';
 import TeamCrest from './TeamCrest';
 import styles from './UpcomingMatches.module.css';
 
 const LIVE_STATUSES = ['IN_PLAY', 'PAUSED', 'LIVE'];
 const SKIP_STATUSES = ['FINISHED', 'CANCELLED', 'POSTPONED', 'SUSPENDED', ...LIVE_STATUSES];
 
-function WinProbBar({ home, away, homeTeam, awayTeam }) {
-  return (
-    <div className={styles.probContainer}>
-      <span className={styles.probLabel}>{home}%</span>
-      <div className={styles.probBar}>
-        <div
-          className={styles.probHome}
-          style={{ width: `${home}%` }}
-          title={`${homeTeam.shortName || homeTeam.name}: ${home}%`}
-        />
-        <div
-          className={styles.probAway}
-          style={{ width: `${away}%` }}
-          title={`${awayTeam.shortName || awayTeam.name}: ${away}%`}
-        />
-      </div>
-      <span className={styles.probLabel}>{away}%</span>
-    </div>
-  );
-}
-
-function MatchCard({ match, standings }) {
-  const { home, away } = calculateWinProbability(match.homeTeam, match.awayTeam, standings);
+function MatchCard({ match }) {
   const stage = match.stage?.replace(/_/g, ' ') || '';
 
   return (
@@ -59,18 +37,11 @@ function MatchCard({ match, standings }) {
           <TeamCrest team={match.awayTeam} size={40} />
         </div>
       </div>
-
-      <WinProbBar
-        home={home}
-        away={away}
-        homeTeam={match.homeTeam}
-        awayTeam={match.awayTeam}
-      />
     </div>
   );
 }
 
-export default function UpcomingMatches({ matches, standings }) {
+export default function UpcomingMatches({ matches }) {
   const { todayMatches, byDate } = useMemo(() => {
     if (!matches?.matches) return { todayMatches: [], byDate: {} };
 
@@ -103,17 +74,12 @@ export default function UpcomingMatches({ matches, standings }) {
 
   return (
     <div className={styles.container}>
-      <div className={styles.probLegend}>
-        <span className={styles.legendDot} style={{ background: 'var(--cl-blue)' }} />
-        <span>Win probability based on league phase standings</span>
-      </div>
-
       {todayMatches.length > 0 && (
         <div className={styles.dateGroup}>
           <h3 className={`${styles.dateHeader} ${styles.todayHeader}`}>Today</h3>
           <div className={styles.cards}>
             {todayMatches.map((m) => (
-              <MatchCard key={m.id} match={m} standings={standings} />
+              <MatchCard key={m.id} match={m} />
             ))}
           </div>
         </div>
@@ -124,7 +90,7 @@ export default function UpcomingMatches({ matches, standings }) {
           <h3 className={styles.dateHeader}>{date}</h3>
           <div className={styles.cards}>
             {dayMatches.map((m) => (
-              <MatchCard key={m.id} match={m} standings={standings} />
+              <MatchCard key={m.id} match={m} />
             ))}
           </div>
         </div>

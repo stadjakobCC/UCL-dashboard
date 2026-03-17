@@ -87,6 +87,12 @@
   50% { opacity: 0.4; }
 }
 
+.updated {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
 .season {
   font-size: 0.8rem;
   color: var(--cl-gold);

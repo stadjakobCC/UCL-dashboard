@@ -10,7 +10,7 @@ import ErrorBanner from './components/ErrorBanner';
 import styles from './App.module.css';
 
 export default function App() {
-  const { matches, standings, loading, error } = useFootballData();
+  const { matches, standings, loading, error, lastUpdated } = useFootballData();
 
   const season = useMemo(() => {
     const year = matches?.filters?.season ? parseInt(matches.filters.season) : null;
@@ -22,7 +22,7 @@ export default function App() {
 
   return (
     <div className={styles.app}>
-      <Header season={season} emblem={emblem} />
+      <Header season={season} emblem={emblem} lastUpdated={lastUpdated} />
 
       <main className={styles.main}>
         {loading && <LoadingSpinner message="Fetching Champions League data..." />}
@@ -35,11 +35,9 @@ export default function App() {
             <section className={styles.section}>
               <div className={styles.sectionHeader}>
                 <h2 className={styles.sectionTitle}>Upcoming Matches</h2>
-                <p className={styles.sectionDesc}>
-                  Next fixtures with win probability based on league standings
-                </p>
+                <p className={styles.sectionDesc}>Next fixtures · Sorted by date</p>
               </div>
-              <UpcomingMatches matches={matches} standings={standings} />
+              <UpcomingMatches matches={matches} />
             </section>
 
             <section className={styles.section}>

@@ -37,7 +37,12 @@ function LogoIcon({ emblem }) {
   );
 }
 
-export default function Header({ season = '2025/26', emblem }) {
+function formatUpdated(date) {
+  if (!date) return null;
+  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+export default function Header({ season = '2025/26', emblem, lastUpdated }) {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
@@ -54,6 +59,9 @@ export default function Header({ season = '2025/26', emblem }) {
         </button>
         <div className={styles.badge}>
           <span className={styles.live}>● LIVE</span>
+          {lastUpdated && (
+            <span className={styles.updated}>Updated {formatUpdated(lastUpdated)}</span>
+          )}
           <span className={styles.season}>{season}</span>
         </div>
       </div>

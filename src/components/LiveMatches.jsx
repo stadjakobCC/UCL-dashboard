@@ -5,18 +5,26 @@ import styles from './LiveMatches.module.css';
 
 const LIVE_STATUSES = ['IN_PLAY', 'PAUSED', 'LIVE'];
 
+function formatMinute(match) {
+  if (match.status === 'PAUSED') return 'HT';
+  const min = match.minute;
+  if (min == null) return 'LIVE';
+  const inj = match.injuryTime;
+  if (inj) return `${min}+${inj}'`;
+  return `${min}'`;
+}
+
 function LiveCard({ match }) {
   const stage = match.stage?.replace(/_/g, ' ') || '';
   const homeScore = match.score?.fullTime?.home ?? match.score?.halfTime?.home ?? null;
   const awayScore = match.score?.fullTime?.away ?? match.score?.halfTime?.away ?? null;
-  const isPaused = match.status === 'PAUSED';
 
   return (
     <div className={styles.card}>
       <div className={styles.cardTop}>
         <span className={styles.liveBadge}>
           <span className={styles.liveDot} />
-          {isPaused ? 'HT' : 'LIVE'}
+          {formatMinute(match)}
         </span>
         <span className={styles.stage}>{stage}</span>
         <span className={styles.time}>{formatMatchTime(match.utcDate)}</span>
